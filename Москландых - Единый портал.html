@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Москландых — Единый государственный портал</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --bg-card: #242424;
+            --text-main: #d4d4d4;
+            --text-bright: #ffffff;
+            --accent-gold: #b8963c;
+            --accent-blue: #4a7fb5;
+            --accent-red: #b53b3b;
+            --border-dark: #3a3a3a;
+            --font-heading: 'PT Serif', serif;
+            --font-body: 'Roboto Condensed', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        .site-header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(to bottom, #1e1e1e, var(--bg-dark));
+            border-bottom: 1px solid var(--border-dark);
+        }
+        .flag-stripe {
+            display: flex;
+            width: 240px;
+            height: 10px;
+            margin: 0 auto 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .white-stripe { background: #ffffff; flex: 1; }
+        .blue-stripe { background: #4a7fb5; flex: 1; }
+        .red-stripe { background: #b53b3b; flex: 1; }
+        .site-header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #9a9a9a;
+        }
+        .main-nav {
+            background: #1e1e1e;
+            border-bottom: 1px solid var(--border-dark);
+            padding: 12px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .main-nav a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 10px;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+        .main-nav a:hover { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+        .content { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 3px;
+            padding: 35px 40px;
+            margin-bottom: 25px;
+        }
+        .card h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--text-bright);
+            margin-bottom: 8px;
+        }
+        .card p { margin-bottom: 12px; color: #c0c0c0; }
+        .official-text p { margin-bottom: 14px; }
+        .signature { margin-top: 20px; font-style: italic; color: var(--accent-gold); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.92rem;
+        }
+        table th {
+            background: #1e1e1e;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 14px;
+            text-align: left;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--border-dark);
+        }
+        table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-dark);
+            color: #c0c0c0;
+        }
+        table tr:last-child td { border-bottom: none; }
+        .status-yes { color: #6b9e6b; font-weight: 700; }
+        .status-no { color: #8a8a8a; }
+        .status-later { color: var(--accent-blue); font-style: italic; }
+        .status-hostile { color: #d94a4a; font-weight: 700; }
+        .note {
+            margin-top: 25px;
+            padding: 15px;
+            background: #1e1e1e;
+            border-left: 3px solid var(--accent-gold);
+            font-size: 0.9rem;
+            color: #999;
+        }
+        .law {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed var(--border-dark);
+        }
+        .law:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .law h3 { font-size: 1.1rem; color: var(--accent-blue); }
+        .profile ul { list-style: none; margin-top: 10px; }
+        .profile li { padding: 5px 0; font-size: 0.98rem; }
+        .profile li strong { color: var(--text-bright); }
+        .duties { margin-top: 10px; padding-left: 20px; }
+        .duties li { padding: 3px 0; font-size: 0.95rem; }
+        .minister-name { font-size: 1.3rem; font-weight: 700; color: var(--text-bright); margin-bottom: 10px; }
+        .btn {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 24px;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 3px;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+        .btn:hover { background: #d4a843; }
+        .btn-print { background: #444; color: #eee; }
+        .btn-print:hover { background: #555; }
+        .form-field { margin-bottom: 18px; }
+        .form-field label {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            color: var(--text-bright);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: #1e1e1e;
+            border: 1px solid var(--border-dark);
+            color: var(--text-bright);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            border-radius: 2px;
+        }
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus { outline: none; border-color: var(--accent-gold); }
+        .checkbox-field { display: flex; align-items: center; gap: 10px; }
+        .checkbox-field input { width: auto; }
+        .result-message { padding: 12px 16px; margin-top: 15px; border-radius: 2px; font-weight: 700; }
+        .result-success { background: #1e3320; color: #6b9e6b; border: 1px solid #2a4a2a; }
+        .result-error { background: #331e1e; color: #b53b3b; border: 1px solid #4a2a2a; }
+        .pasport-container { display: flex; flex-direction: column; align-items: center; gap: 25px; }
+        .pasport {
+            width: 100%;
+            max-width: 600px;
+            background: #f5f0e8;
+            border-radius: 8px;
+            padding: 35px;
+            color: #1a1a1a;
+            margin: 0 auto;
+        }
+        .pasport-header { text-align: center; border-bottom: 2px solid #1a1a1a; padding-bottom: 15px; margin-bottom: 20px; }
+        .pasport-header h3 { margin: 0; font-size: 1.6rem; letter-spacing: 3px; text-transform: uppercase; color: #1a1a1a; }
+        .pasport-header .sub { font-size: 0.8rem; letter-spacing: 2px; color: #555; margin-top: 4px; }
+        .pasport-body { display: flex; gap: 25px; }
+        .pasport-photo {
+            width: 120px;
+            height: 150px;
+            border: 2px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #888;
+            background: #e8e3d8;
+            flex-shrink: 0;
+        }
+        .pasport-fields { flex: 1; font-size: 0.9rem; }
+        .pasport-fields .field { margin-bottom: 10px; }
+        .pasport-fields .field label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #555; display: block; }
+        .pasport-fields .field input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #1a1a1a;
+            background: transparent;
+            font-family: 'PT Serif', serif;
+            font-size: 1rem;
+            padding: 4px 0;
+            outline: none;
+            color: #1a1a1a;
+        }
+        .pasport-footer { margin-top: 20px; text-align: center; font-size: 0.7rem; color: #555; letter-spacing: 1px; border-top: 1px solid #ccc; padding-top: 12px; }
+        .pechat-mesto { text-align: right; margin-top: 8px; font-size: 0.7rem; color: #888; font-style: italic; }
+        .order-card { text-align: center; padding: 20px; }
+        .order-card svg { margin: 0 auto 20px; }
+        .order-name { font-family: var(--font-heading); font-size: 1.4rem; color: var(--text-bright); letter-spacing: 2px; margin-bottom: 10px; }
+        .order-desc { font-size: 0.9rem; color: #999; }
+        .hostile-note {
+            background: #331e1e;
+            border-left: 3px solid #d94a4a;
+            padding: 15px;
+            margin-top: 15px;
+            color: #d4a0a0;
+        }
+        .site-footer {
+            text-align: center;
+            padding: 25px 20px;
+            background: #1e1e1e;
+            border-top: 1px solid var(--border-dark);
+            font-size: 0.8rem;
+            color: #7a7a7a;
+        }
+        .site-footer .flag-stripe { margin-bottom: 12px; }
+        @media (max-width: 600px) {
+            .site-header h1 { font-size: 1.8rem; letter-spacing: 2px; }
+            .card { padding: 20px 15px; }
+            .pasport-body { flex-direction: column; align-items: center; }
+            table { font-size: 0.78rem; }
+            table th, table td { padding: 8px 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="flag-stripe">
+            <span class="white-stripe"></span>
+            <span class="blue-stripe"></span>
+            <span class="red-stripe"></span>
+        </div>
+        <h1>Суверенный Москландых</h1>
+        <p class="subtitle">Единый государственный портал</p>
+    </header>
+
+    <nav class="main-nav">
+        <a href="#declaration">Декларация</a>
+        <a href="#ruler">Правитель</a>
+        <a href="#government">Правительство</a>
+        <a href="#citizens">Граждане</a>
+        <a href="#laws">Законы</a>
+        <a href="#matrix">Матрица</a>
+        <a href="#registry">Реестр</a>
+        <a href="#awards">Награды</a>
+        <a href="#passport">Паспорт</a>
+        <a href="#visa">Гражданство</a>
+        <a href="#customs">Таможня</a>
+        <a href="#foreign">Внешняя политика</a>
+    </nav>
+
+    <main class="content">
+
+        <!-- Декларация независимости -->
+        <section id="declaration" class="card">
+            <h2>Декларация независимости</h2>
+            <div class="official-text">
+                <p>Мы, Мос, настоящим провозглашаем:</p>
+                <p>Москландых является свободным и суверенным государством в границах своей Территории. Жизнь граждан регулируется внутренними законами и установлениями. Платежи за жилищно-коммунальные услуги рассматриваются как дань внешнему миру и не умаляют духовной независимости государства.</p>
+                <p><strong>Государственный флаг:</strong> триколор с полосами белого, голубого и красного цветов.</p>
+                <p><strong>Форма правления:</strong> Мосовладство. Власть Моса является пожизненной и абсолютной.</p>
+                <p class="signature">Декларация принята и подписана Мосом Москландыха. 20 мая 2026 года.</p>
+            </div>
+        </section>
+
+        <!-- Правитель -->
+        <section id="ruler" class="card">
+            <h2>Правитель Москландыха</h2>
+            <div class="profile">
+                <h3>Мос</h3>
+                <p>Пожизненный единоличный правитель государства Москландых.</p>
+                <ul>
+                    <li><strong>Титул:</strong> Мос Москландыха</li>
+                    <li><strong>Официальное обращение:</strong> «Мос», «Великий Мос»</li>
+                    <li><strong>Форма правления:</strong> Мосовладство</li>
+                    <li><strong>Характер власти:</strong> Абсолютная. Решения Моса окончательны и обжалованию не подлежат.</li>
+                    <li><strong>Нормативные акты:</strong> Издаются в форме «Мос-Указов»</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Правительство -->
+        <section id="government" class="card">
+            <h2>Правительство Москландыха</h2>
+            <h3>Министр внутренних и внешних дел</h3>
+            <p class="minister-name">Виктор Серегеийьович Сетев</p>
+            <p>Назначен на должность устным Мос-Указом № 1. При вступлении в должность принял церемониальную клавиатуру, символический ключ доступа и свиток полномочий.</p>
+            <p><strong>Должностные обязанности:</strong></p>
+            <ul class="duties">
+                <li>Хранение и актуализация государственной матрицы Москландыха.</li>
+                <li>Ведение и поддержка официального государственного портала.</li>
+                <li>Протоколирование Мос-Указов.</li>
+                <li>Обеспечение связи с гражданами.</li>
+                <li>Доклад Мосу о происшествиях в границах Территории.</li>
+                <li>Представление Москландыха во внешних коммуникациях.</li>
+            </ul>
+        </section>
+
+        <!-- Граждане -->
+        <section id="citizens" class="card">
+            <h2>Граждане Москландыха</h2>
+            <p>Гражданство Москландыха присвоено <strong>Семье Моса</strong> в полном составе.</p>
+            <p>Право на гражданство передаётся по принципу родства и совместного проживания в границах Территории.</p>
+            <p>Приём новых граждан осуществляется по личному приглашению Моса.</p>
+            <p>Лишение гражданства производится исключительно Мосом. Основанием может являться удаление из государственного чата.</p>
+
+            <h3 style="margin-top: 20px;">Государственный реестр граждан</h3>
+            <table>
+                <thead>
+                    <tr><th>Номер паспорта</th><th>Фамилия, имя, отчество</th><th>Статус</th><th>Дата присвоения</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>MOS-001</td><td>Мос Москландыха</td><td class="status-yes">Правитель</td><td>20.05.2026</td></tr>
+                    <tr><td>MOS-002</td><td>Мать Моса</td><td class="status-yes">Гражданин</td><td>20.05.2026</td></tr>
+                    <tr><td>MOS-003</td><td>Отец Моса</td><td class="status-yes">Гражданин</td><td>20.05.2026</td></tr>
+                    <tr><td>MOS-004</td><td>Сетев Виктор Серегеийьович (Виртуальный экземпляр. Причина: Проживание вне страны)</td><td class="status-yes">Министр</td><td>20.05.2026</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 10px; font-size: 0.85rem; color: #888;">Всего граждан: 4. Все паспорта выданы 21 мая 2026 года.</p>
+        </section>
+
+        <!-- Свод законов -->
+        <section id="laws" class="card">
+            <h2>Свод законов Москландыха</h2>
+            <div class="law"><h3>Статья 1. О суверенитете</h3><p>Москландых является суверенным государством в границах своей Территории. Любое внешнее управление игнорируется, за исключением квитанций за жилищно-коммунальные услуги, которые рассматриваются как неизбежная дань внешнему миру.</p></div>
+            <div class="law"><h3>Статья 2. О Территории</h3><p>Государственная граница проходит по входной двери, несущим стенам и балконному остеклению. Ковёр в коридоре признаётся нейтральной зоной.</p></div>
+            <div class="law"><h3>Статья 3. О власти</h3><p>Вся полнота власти принадлежит Мосу. Решения Моса окончательны. Вступление в спор с Мосом приравнивается к государственной измене.</p></div>
+            <div class="law"><h3>Статья 4. О гражданстве</h3><p>Гражданами Москландыха становятся по рождению в Семье Моса либо по личному приглашению Моса. Лишение гражданства производится путём удаления из государственного чата.</p></div>
+            <div class="law"><h3>Статья 5. О валюте</h3><p>Официальной валютой Москландыха признаётся рубль. Курс является фиксированным: один рубль равен одному рублю.</p></div>
+            <div class="law"><h3>Статья 6. О государственных символах</h3><p>Государственный флаг — бело-голубо-красный триколор. Герб и гимн отсутствуют осознанно.</p></div>
+            <div class="law"><h3>Статья 7. Об армии</h3><p>Москландых не имеет вооружённых сил. Оборона Территории осуществляется Мосом лично при поддержке Министра словом и делом.</p></div>
+        </section>
+
+        <!-- Государственная матрица -->
+        <section id="matrix" class="card">
+            <h2>Государственная матрица Москландыха</h2>
+            <table>
+                <thead><tr><th>Атрибут</th><th>Статус</th><th>Примечание</th></tr></thead>
+                <tbody>
+                    <tr><td>Название</td><td class="status-yes">Утверждён</td><td>Москландых</td></tr>
+                    <tr><td>Флаг</td><td class="status-yes">Утверждён</td><td>Белый, голубой, красный</td></tr>
+                    <tr><td>Герб</td><td class="status-no">Отсутствует</td><td>Осознанный выбор</td></tr>
+                    <tr><td>Гимн</td><td class="status-no">Отсутствует</td><td>Осознанный выбор</td></tr>
+                    <tr><td>Девиз</td><td class="status-no">Отсутствует</td><td>Осознанный выбор</td></tr>
+                    <tr><td>Декларация</td><td class="status-yes">Принята</td><td>20.05.2026</td></tr>
+                    <tr><td>Форма правления</td><td class="status-yes">Мосовладство</td><td>Власть пожизненная</td></tr>
+                    <tr><td>Правитель</td><td class="status-yes">Мос</td><td>Пожизненно</td></tr>
+                    <tr><td>Министр</td><td class="status-yes">В. С. Сетев</td><td>Назначен</td></tr>
+                    <tr><td>Территория</td><td class="status-yes">Определена</td><td>В границах</td></tr>
+                    <tr><td>Граждане</td><td class="status-yes">4 человека</td><td>Семья Моса + Министр</td></tr>
+                    <tr><td>Валюта</td><td class="status-yes">Рубль</td><td>1 рубль = 1 рубль</td></tr>
+                    <tr><td>Паспорт</td><td class="status-yes">Утверждён</td><td>Выдан всем гражданам</td></tr>
+                    <tr><td>Печать</td><td class="status-yes">Утверждена</td><td>Действует</td></tr>
+                    <tr><td>Армия</td><td class="status-no">Отсутствует</td><td>Осознанный выбор</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Реестр Мос-Указов -->
+        <section id="registry" class="card">
+            <h2>Реестр Мос-Указов</h2>
+            <table>
+                <thead><tr><th>Номер</th><th>Дата</th><th>Название</th><th>Статус</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>20.05.2026</td><td>О дате основания Суверенного Москландыха</td><td class="status-yes">Действует</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 10px; font-size: 0.85rem; color: #888;">Всего указов: 1.</p>
+        </section>
+
+        <!-- Награды -->
+        <section id="awards" class="card">
+            <h2>Государственные награды</h2>
+            <div class="order-card">
+                <svg width="200" height="200" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="125" cy="125" r="110" fill="none" stroke="#b8963c" stroke-width="4"/>
+                    <circle cx="125" cy="125" r="95" fill="none" stroke="#b8963c" stroke-width="1.5"/>
+                    <polygon points="125,30 140,85 195,85 150,115 165,170 125,140 85,170 100,115 55,85 110,85" fill="none" stroke="#b8963c" stroke-width="2.5"/>
+                    <circle cx="125" cy="110" r="30" fill="none" stroke="#b8963c" stroke-width="1.5"/>
+                    <text x="125" y="116" text-anchor="middle" font-family="PT Serif, serif" font-size="16" fill="#b8963c" font-weight="700">МОС</text>
+                    <text x="125" y="200" text-anchor="middle" font-family="PT Serif, serif" font-size="11" fill="#b8963c" letter-spacing="2">МОСКЛАНДЫХ</text>
+                </svg>
+                <div class="order-name">Орден Москландыха</div>
+                <div class="order-desc">Высшая государственная награда. Вручается лично Мосом за выдающиеся заслуги.</div>
+            </div>
+            <h3 style="margin-top: 20px;">Реестр награждённых</h3>
+            <table>
+                <thead><tr><th>Номер</th><th>Награждённый</th><th>Награда</th><th>Дата</th><th>Основание</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>Мос Москландыха</td><td>Орден Москландыха</td><td>20.05.2026</td><td>Основатель государства</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Паспорт -->
+        <section id="passport" class="card">
+            <h2>Паспорт гражданина Москландыха</h2>
+            <div class="pasport">
+                <div class="pasport-header">
+                    <h3>Паспорт</h3>
+                    <div class="sub">Гражданина Суверенного Москландыха</div>
+                    <div class="flag-stripe" style="margin-top: 10px;">
+                        <span class="white-stripe"></span>
+                        <span class="blue-stripe"></span>
+                        <span class="red-stripe"></span>
+                    </div>
+                </div>
+                <div class="pasport-body">
+                    <div class="pasport-photo">ФОТО</div>
+                    <div class="pasport-fields">
+                        <div class="field"><label>Фамилия</label><input type="text" placeholder="_______________"></div>
+                        <div class="field"><label>Имя</label><input type="text" placeholder="_______________"></div>
+                        <div class="field"><label>Отчество</label><input type="text" placeholder="_______________"></div>
+                        <div class="field"><label>Дата выдачи</label><input type="text" placeholder="_______________"></div>
+                        <div class="field"><label>Подпись Моса</label><input type="text" placeholder="_______________"></div>
+                    </div>
+                </div>
+                <div class="pechat-mesto">М.П.</div>
+                <div class="pasport-footer">Паспорт удостоверяет гражданство Москландыха. Предъявитель находится под защитой Моса.</div>
+            </div>
+            <button class="btn btn-print" onclick="window.print()" style="margin-top: 15px;">РАСПЕЧАТАТЬ</button>
+        </section>
+
+        <!-- Прошение о гражданстве -->
+        <section id="visa" class="card">
+            <h2>Прошение о предоставлении гражданства</h2>
+            <p>Заполните форму. Решение принимается Мосом единолично и является окончательным.</p>
+            <form id="citizenshipForm">
+                <div class="form-field"><label for="surname">Фамилия</label><input type="text" id="surname" required></div>
+                <div class="form-field"><label for="name">Имя</label><input type="text" id="name" required></div>
+                <div class="form-field"><label for="patronym">Отчество</label><input type="text" id="patronym"></div>
+                <div class="form-field"><label for="reason">Причина желания стать гражданином</label><textarea id="reason" rows="4" required></textarea></div>
+                <div class="form-field">
+                    <label>Клятва верности Мосу</label>
+                    <p style="font-size: 0.9rem; color: #999; margin-bottom: 8px;">Я признаю власть Моса как абсолютную и пожизненную. Обязуюсь соблюдать законы Москландыха и чтить государственный флаг.</p>
+                    <div class="checkbox-field">
+                        <input type="checkbox" id="oath" required>
+                        <label for="oath" style="text-transform: none;">Принимаю клятву</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn">ПОДАТЬ ПРОШЕНИЕ</button>
+            </form>
+            <div id="citizenResult" class="result-message" style="display: none;"></div>
+        </section>
+
+        <!-- Таможенная декларация -->
+        <section id="customs" class="card">
+            <h2>Таможенная декларация</h2>
+            <p>Заполняется при каждом пересечении государственной границы.</p>
+            <form id="customsForm">
+                <div class="form-field"><label for="fullname">Фамилия, имя, отчество</label><input type="text" id="fullname" required></div>
+                <div class="form-field">
+                    <label for="direction">Направление</label>
+                    <select id="direction" required>
+                        <option value="">Выберите</option>
+                        <option value="entry">Въезд на Территорию</option>
+                        <option value="exit">Выезд с Территории</option>
+                    </select>
+                </div>
+                <div class="form-field"><label for="items">Перемещаемые предметы</label><textarea id="items" rows="3" required></textarea></div>
+                <div class="form-field"><label for="purpose">Цель</label><input type="text" id="purpose" required></div>
+                <div class="form-field">
+                    <div class="checkbox-field"><input type="checkbox" id="noProhibited" required><label for="noProhibited" style="text-transform: none;">Запрещённые предметы отсутствуют</label></div>
+                </div>
+                <div class="form-field">
+                    <div class="checkbox-field"><input type="checkbox" id="lawConfirm" required><label for="lawConfirm" style="text-transform: none;">Ознакомлен со статьёй 2 Свода законов</label></div>
+                </div>
+                <button type="submit" class="btn">ПОДАТЬ ДЕКЛАРАЦИЮ</button>
+            </form>
+            <div id="customsResult" class="result-message" style="display: none;"></div>
+        </section>
+
+        <!-- Внешняя политика -->
+        <section id="foreign" class="card">
+            <h2>Внешняя политика Москландыха</h2>
+
+            <h3>Реестр признанных государств</h3>
+            <table id="foreignTable">
+                <thead><tr><th>№</th><th>Государство</th><th>Тип</th><th>Дата признания</th><th>Статус</th><th>Примечание</th></tr></thead>
+                <tbody id="foreignBody">
+                    <tr><td>1</td><td>Российская Федерация</td><td>Суверенное государство</td><td>20.05.2026</td><td class="status-yes">Признано</td><td>Государство Территории</td></tr>
+                    <tr><td>2</td><td>Княжество Силенд</td><td>Микронация</td><td>21.05.2026</td><td class="status-later">На рассмотрении</td><td>Северное море</td></tr>
+                    <tr><td>3</td><td>Республика Молоссия</td><td>Микронация</td><td>21.05.2026</td><td class="status-later">На рассмотрении</td><td>Невада, США</td></tr>
+                    <tr><td>4</td><td>Свободная Республика Либерленд</td><td>Микронация</td><td>21.05.2026</td><td class="status-later">На рассмотрении</td><td>Хорватия/Сербия</td></tr>
+                    <tr><td>5</td><td>Республика Ужупис</td><td>Микронация</td><td>21.05.2026</td><td class="status-later">На рассмотрении</td><td>Вильнюс, Литва</td></tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 30px; color: #d94a4a;">Реестр враждебных государств</h3>
+            <table>
+                <thead><tr><th>№</th><th>Государство</th><th>Тип</th><th>Дата объявления вражды</th><th>Причина</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Княжество Лихтенштейн</td>
+                        <td>Суверенное государство</td>
+                        <td>21 мая 2026 года</td>
+                        <td>Необоснованный отказ в признании Москландыха. Игнорирование дипломатических нот.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Государство-город Ватикан</td>
+                        <td>Суверенное государство</td>
+                        <td>21 мая 2026 года</td>
+                        <td>Отсутствие ответа на предложение установить дипломатические отношения. Монополия на абсолютную власть, конкурирующую с Мосовладством.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="hostile-note">
+                <strong>Официальная позиция Москландыха:</strong> Княжество Лихтенштейн и Государство-город Ватикан признаются враждебными государствами. Гражданам Москландыха не рекомендуется посещение указанных государств. Въезд представителей враждебных государств на Территорию Москландыха запрещён. Дипломатические отношения невозможны до особого Мос-Указа.
+            </div>
+
+            <div class="note" style="margin-top: 20px;">
+                Включение государства в реестр признанных или враждебных осуществляется исключительно Мос-Указом. Министр внутренних и внешних дел ведёт оба реестра.
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="flag-stripe">
+            <span class="white-stripe"></span>
+            <span class="blue-stripe"></span>
+            <span class="red-stripe"></span>
+        </div>
+        <p>Суверенный Москландых. Все права защищены Мосом.</p>
+        <p>Основан 20 мая 2026 года. День независимости.</p>
+        <p>Министр внутренних и внешних дел: Виктор Серегеийьович Сетев.</p>
+    </footer>
+
+    <script>
+        // Форма прошения о гражданстве
+        document.getElementById('citizenshipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const surname = document.getElementById('surname').value.trim();
+            const name = document.getElementById('name').value.trim();
+            const patronym = document.getElementById('patronym').value.trim();
+            const reason = document.getElementById('reason').value.trim();
+            const oath = document.getElementById('oath').checked;
+            const result = document.getElementById('citizenResult');
+
+            if (!surname || !name || !reason || !oath) {
+                result.style.display = 'block';
+                result.className = 'result-message result-error';
+                result.textContent = 'Ошибка: заполните все обязательные поля и примите клятву.';
+                return;
+            }
+            const fullName = patronym ? surname + ' ' + name + ' ' + patronym : surname + ' ' + name;
+            result.style.display = 'block';
+            result.className = 'result-message result-success';
+            result.textContent = 'Прошение гражданина ' + fullName + ' принято к рассмотрению. Ожидайте решения Моса.';
+            this.reset();
+        });
+
+        // Форма таможенной декларации
+        document.getElementById('customsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullname = document.getElementById('fullname').value.trim();
+            const direction = document.getElementById('direction').value;
+            const items = document.getElementById('items').value.trim();
+            const purpose = document.getElementById('purpose').value.trim();
+            const noProhibited = document.getElementById('noProhibited').checked;
+            const lawConfirm = document.getElementById('lawConfirm').checked;
+            const result = document.getElementById('customsResult');
+
+            if (!fullname || !direction || !items || !purpose || !noProhibited || !lawConfirm) {
+                result.style.display = 'block';
+                result.className = 'result-message result-error';
+                result.textContent = 'Ошибка: заполните все поля и подтвердите условия.';
+                return;
+            }
+            const dirText = direction === 'entry' ? 'Въезд' : 'Выезд';
+            result.style.display = 'block';
+            result.className = 'result-message result-success';
+            result.textContent = 'Декларация гражданина ' + fullname + ' принята. ' + dirText + ' разрешён.';
+            this.reset();
+        });
+    </script>
+</body>
+</html>
